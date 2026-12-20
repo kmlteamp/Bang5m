@@ -3,435 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BANG5M · Rút gọn link</title>
+  <title>BANG5M · Rút gọn link & Nhiệm vụ</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body {
-      background: linear-gradient(145deg, #0b0f1c 0%, #1a1f2f 100%);
-      min-height: 100vh;
-      color: #e2e8f0;
-      padding: 24px 16px;
-    }
+    body { background: linear-gradient(145deg, #0b0f1c 0%, #1a1f2f 100%); min-height: 100vh; color: #e2e8f0; padding: 24px 16px; }
     .app { max-width: 1000px; margin: 0 auto; }
+    .app-header { text-align: center; margin-bottom: 28px; }
+    .app-header h1 { font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: -0.03em; }
+    .app-header h1 span { background: linear-gradient(135deg, #7c8cff, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .app-header p { font-size: 0.88rem; color: #64748b; margin-top: 6px; }
 
-    /* Header */
-    .app-header { text-align: center; margin-bottom: 32px; }
-    .app-header h1 {
-      font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em;
-      color: #fff; margin-bottom: 6px;
-    }
-    .app-header h1 span {
-      background: linear-gradient(135deg, #7c8cff, #a78bfa);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .app-header p { font-size: 0.9rem; color: #64748b; }
+    .box { background: rgba(18, 22, 34, 0.85); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 28px; padding: 26px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); margin-bottom: 22px; }
 
-    /* Main card */
-    .shortener-box {
-      background: rgba(18, 22, 34, 0.85);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 28px; padding: 28px;
-      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-      margin-bottom: 24px;
-    }
-
-    .input-group { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-    .url-input {
-      flex: 1; min-width: 220px; padding: 16px 22px;
-      border-radius: 100px; background: rgba(30, 36, 52, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f1f5f9; font-size: 0.95rem; outline: none;
-      transition: all 0.2s ease;
-    }
-    .url-input::placeholder { color: #5b6880; }
-    .url-input:focus {
-      border-color: #4f5fd9;
-      box-shadow: 0 0 0 3px rgba(79, 95, 217, 0.15);
-    }
-
-    .btn {
-      border: none; border-radius: 100px; padding: 16px 28px;
-      font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      transition: all 0.2s ease; letter-spacing: 0.3px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .btn-primary {
-      background: linear-gradient(145deg, #4f5fd9, #3b4bc0);
-      color: #fff; box-shadow: 0 8px 20px -6px rgba(79, 95, 217, 0.5);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(145deg, #5f6fe9, #4a5bd0);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 24px -6px rgba(79, 95, 217, 0.65);
-    }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-ghost {
-      background: rgba(30, 36, 52, 0.9); color: #cbd5e1;
-      padding: 10px 18px; font-size: 0.8rem;
-    }
-    .btn-ghost:hover { background: rgba(45, 52, 70, 0.95); color: #fff; }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.12); color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.25); padding: 10px 18px; font-size: 0.8rem;
-    }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
-
-    /* Tabs */
-    .tabs {
-      display: flex; gap: 8px; margin-bottom: 20px;
-      background: rgba(30, 36, 52, 0.6); border-radius: 100px;
-      padding: 6px; flex-wrap: wrap;
-    }
-    .tab {
-      flex: 1; min-width: 100px; padding: 12px 20px;
-      border-radius: 100px; border: none; background: transparent;
-      color: #94a3b8; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; transition: all 0.2s ease;
-    }
-    .tab:hover { color: #fff; }
-    .tab.active {
-      background: linear-gradient(145deg, #4f5fd9, #3b4bc0);
-      color: #fff; box-shadow: 0 4px 12px -4px rgba(79, 95, 217, 0.5);
-    }
-
-    .panel { display: none; animation: fadeIn 0.3s ease; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; background: rgba(30, 36, 52, 0.6); border-radius: 100px; padding: 6px; flex-wrap: wrap; }
+    .tab { flex: 1; min-width: 100px; padding: 12px 16px; border-radius: 100px; border: none; background: transparent; color: #94a3b8; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .tab.active { background: linear-gradient(145deg, #4f5fd9, #3b4bc0); color: #fff; box-shadow: 0 4px 12px -4px rgba(79, 95, 217, 0.5); }
+    .panel { display: none; animation: fadeIn 0.25s ease; }
     .panel.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Result */
-    .result {
-      display: none; background: rgba(15, 46, 36, 0.5);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      border-radius: 18px; padding: 18px; margin-top: 18px;
-    }
+    .input-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .url-input { flex: 1; min-width: 220px; padding: 15px 22px; border-radius: 100px; background: rgba(30, 36, 52, 0.9); border: 1px solid rgba(255, 255, 255, 0.08); color: #f1f5f9; font-size: 0.95rem; outline: none; }
+    .url-input:focus { border-color: #4f5fd9; box-shadow: 0 0 0 3px rgba(79, 95, 217, 0.15); }
+    .btn { border: none; border-radius: 100px; padding: 15px 26px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .btn-primary { background: linear-gradient(145deg, #4f5fd9, #3b4bc0); color: #fff; box-shadow: 0 8px 20px -6px rgba(79, 95, 217, 0.5); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); background: linear-gradient(145deg, #5f6fe9, #4a5bd0); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost { background: rgba(30, 36, 52, 0.9); color: #cbd5e1; padding: 10px 18px; font-size: 0.8rem; }
+    .btn-danger { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border-color: rgba(239, 68, 68, 0.25); padding: 10px 18px; font-size: 0.8rem; }
+
+    .result { display: none; background: rgba(15, 46, 36, 0.5); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 18px; padding: 16px; margin-top: 16px; }
     .result.show { display: block; }
-    .result-title {
-      font-size: 0.85rem; color: #6ee7b7; font-weight: 600;
-      margin-bottom: 12px; letter-spacing: 0.3px;
-    }
-    .result-row {
-      display: flex; gap: 8px; align-items: center;
-      background: rgba(0, 0, 0, 0.3); border-radius: 10px;
-      padding: 12px 14px; margin-bottom: 8px;
-    }
-    .result-label {
-      font-size: 0.7rem; color: #64748b; text-transform: uppercase;
-      letter-spacing: 0.5px; flex-shrink: 0; min-width: 70px;
-    }
-    .result-value {
-      font-size: 0.82rem; color: #f1f5f9; flex: 1;
-      word-break: break-all; font-family: 'Courier New', monospace;
-    }
+    .result-title { font-size: 0.82rem; color: #6ee7b7; font-weight: 600; margin-bottom: 10px; }
+    .result-row { display: flex; gap: 8px; align-items: center; background: rgba(0, 0, 0, 0.3); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; }
+    .result-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; min-width: 70px; }
+    .result-value { font-size: 0.82rem; color: #f1f5f9; flex: 1; word-break: break-all; font-family: monospace; }
     .result-value a { color: #7c8cff; text-decoration: none; }
-    .result-value a:hover { text-decoration: underline; }
+    .copy-btn { background: rgba(79, 95, 217, 0.2); color: #a5b4fc; border: 1px solid rgba(79, 95, 217, 0.3); padding: 6px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 600; cursor: pointer; }
 
-    .copy-btn {
-      background: rgba(79, 95, 217, 0.2); color: #a5b4fc;
-      border: 1px solid rgba(79, 95, 217, 0.3);
-      padding: 6px 12px; border-radius: 100px;
-      font-size: 0.7rem; font-weight: 600; cursor: pointer;
-      transition: all 0.2s ease; flex-shrink: 0;
-    }
-    .copy-btn:hover { background: rgba(79, 95, 217, 0.35); color: #c7d2fe; }
+    .section-title { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title .count { font-size: 0.75rem; color: #64748b; font-weight: 400; }
 
-    /* Loading */
+    .links-list { display: flex; flex-direction: column; gap: 10px; }
+    .link-card, .api-card { background: rgba(30, 36, 52, 0.85); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .link-info, .api-info { flex: 1; min-width: 180px; }
+    .link-short, .api-key-value { font-size: 0.9rem; font-weight: 600; color: #7c8cff; word-break: break-all; margin-bottom: 4px; }
+    .link-original, .api-date { font-size: 0.78rem; color: #64748b; word-break: break-all; }
+    .link-stats { font-size: 0.72rem; color: #94a3b8; margin-top: 6px; display: flex; gap: 12px; }
+    .link-actions, .api-actions { display: flex; gap: 8px; }
+    .link-btn { padding: 8px 14px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.04); color: #cbd5e1; cursor: pointer; }
+    .link-btn.delete:hover { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .empty-state { text-align: center; padding: 50px 20px; color: #64748b; font-size: 0.9rem; }
+
     .loading { display: none; text-align: center; padding: 20px; }
     .loading.show { display: block; }
-    .spinner {
-      width: 40px; height: 40px; margin: 0 auto 12px;
-      border: 3px solid rgba(124, 140, 255, 0.15);
-      border-top-color: #7c8cff; border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-    }
+    .spinner { width: 40px; height: 40px; margin: 0 auto 12px; border: 3px solid rgba(124, 140, 255, 0.15); border-top-color: #7c8cff; border-radius: 50%; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .loading-text { font-size: 0.85rem; color: #94a3b8; }
 
-    /* Section */
-    .section-title {
-      font-size: 1rem; font-weight: 600; color: #fff;
-      margin-bottom: 14px; display: flex;
-      justify-content: space-between; align-items: center;
-    }
-    .section-title .count { font-size: 0.75rem; color: #64748b; font-weight: 400; }
+    /* VIEW FULL SCREEN CHO LINK RÚT GỌN & NHIỆM VỤ */
+    .full-view { display: none; align-items: center; justify-content: center; min-height: 90vh; }
+    .full-view.show { display: flex; }
+    .full-card { width: 100%; max-width: 460px; background: rgba(18, 22, 34, 0.96); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 30px; text-align: center; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); }
+    .full-card h2 { font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
+    .full-card p { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; line-height: 1.5; }
 
-    /* Link cards */
-    .links-list { display: flex; flex-direction: column; gap: 10px; }
-    .link-card {
-      background: rgba(30, 36, 52, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 18px; padding: 16px 18px;
-      display: flex; align-items: center; gap: 14px;
-      transition: all 0.2s ease; animation: fadeIn 0.3s ease;
-      flex-wrap: wrap;
-    }
-    .link-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.6);
-    }
-    .link-info { flex: 1; min-width: 200px; }
-    .link-short {
-      font-size: 0.95rem; font-weight: 600; color: #7c8cff;
-      margin-bottom: 4px; word-break: break-all;
-    }
-    .link-original {
-      font-size: 0.78rem; color: #64748b;
-      white-space: nowrap; overflow: hidden;
-      text-overflow: ellipsis; max-width: 100%;
-    }
-    .link-stats {
-      font-size: 0.72rem; color: #94a3b8; margin-top: 6px;
-      display: flex; gap: 12px; flex-wrap: wrap;
-    }
-    .link-actions { display: flex; gap: 8px; flex-shrink: 0; }
-    .link-btn {
-      padding: 8px 14px; border-radius: 100px;
-      font-size: 0.72rem; font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1; cursor: pointer; transition: all 0.2s ease;
-    }
-    .link-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
-    .link-btn.delete:hover {
-      background: rgba(239, 68, 68, 0.2); color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.3);
-    }
+    .countdown-number { font-size: 3.4rem; font-weight: 700; background: linear-gradient(135deg, #7c8cff, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 8px; }
+    .countdown-progress { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 100px; overflow: hidden; margin: 14px 0; }
+    .countdown-fill { height: 100%; background: linear-gradient(90deg, #4f5fd9, #a78bfa); width: 0%; transition: width 0.2s linear; }
 
-    .empty-state {
-      text-align: center; padding: 60px 20px;
-      color: #64748b; font-size: 0.9rem;
-    }
+    .verify-input { width: 200px; padding: 14px; border-radius: 100px; background: rgba(30, 36, 52, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-size: 1.1rem; text-align: center; letter-spacing: 4px; outline: none; font-family: monospace; margin-bottom: 14px; }
 
-    /* API key card */
-    .api-card {
-      background: rgba(30, 36, 52, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 18px; padding: 18px;
-      margin-bottom: 12px;
-      display: flex; align-items: center;
-      gap: 14px; flex-wrap: wrap;
-    }
-    .api-info { flex: 1; min-width: 200px; }
-    .api-label {
-      font-size: 0.9rem; font-weight: 600; color: #fff;
-      margin-bottom: 4px;
-    }
-    .api-key-value {
-      font-size: 0.78rem; color: #7c8cff;
-      font-family: 'Courier New', monospace;
-      word-break: break-all; margin-bottom: 4px;
-    }
-    .api-date { font-size: 0.7rem; color: #64748b; }
-    .api-actions { display: flex; gap: 8px; }
-
-    /* Countdown */
-    .countdown-box {
-      display: none; text-align: center; padding: 28px;
-      background: rgba(30, 36, 52, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 24px; margin-top: 18px;
-    }
-    .countdown-box.show { display: block; }
-    .countdown-number {
-      font-size: 3.5rem; font-weight: 700;
-      background: linear-gradient(135deg, #7c8cff, #a78bfa);
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent; margin-bottom: 8px;
-    }
-    .countdown-label {
-      font-size: 0.9rem; color: #94a3b8; margin-bottom: 16px;
-    }
-    .countdown-progress {
-      width: 100%; height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 100px; overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .countdown-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #4f5fd9, #a78bfa);
-      border-radius: 100px;
-      transition: width 0.2s linear;
-    }
-    .countdown-hint {
-      font-size: 0.8rem; color: #64748b;
-      margin-top: 12px;
-    }
-
-    /* Verify code box */
-    .verify-box {
-      display: none; text-align: center; padding: 28px;
-      background: rgba(18, 22, 34, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 24px; margin-top: 18px;
-    }
-    .verify-box.show { display: block; }
-    .verify-title {
-      font-size: 1.1rem; font-weight: 600;
-      color: #fff; margin-bottom: 8px;
-    }
-    .verify-subtitle {
-      font-size: 0.85rem; color: #64748b;
-      margin-bottom: 20px;
-    }
-    .verify-code-display {
-      font-size: 2.4rem; font-weight: 700;
-      letter-spacing: 8px;
-      background: linear-gradient(135deg, #6ee7b7, #34d399);
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent; margin-bottom: 20px;
-      font-family: 'Courier New', monospace;
-    }
-    .verify-input {
-      width: 200px; padding: 14px 20px;
-      border-radius: 100px; background: rgba(30, 36, 52, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f1f5f9; font-size: 1.1rem; text-align: center;
-      letter-spacing: 4px; outline: none;
-      font-family: 'Courier New', monospace;
-      margin-bottom: 16px;
-    }
-    .verify-input:focus {
-      border-color: #4f5fd9;
-      box-shadow: 0 0 0 3px rgba(79, 95, 217, 0.15);
-    }
-    .verify-btn {
-      padding: 14px 32px; border-radius: 100px;
-      background: linear-gradient(145deg, #4f5fd9, #3b4bc0);
-      color: #fff; font-weight: 600; cursor: pointer;
-      border: none; font-size: 0.9rem;
-      transition: all 0.2s ease;
-      box-shadow: 0 8px 20px -6px rgba(79, 95, 217, 0.5);
-    }
-    .verify-btn:hover:not(:disabled) {
-      background: linear-gradient(145deg, #5f6fe9, #4a5bd0);
-      transform: translateY(-1px);
-    }
-    .verify-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 24px; left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      padding: 14px 24px; border-radius: 60px;
-      font-size: 0.85rem; font-weight: 500; z-index: 9999;
-      transition: all 0.3s ease; pointer-events: none;
-      white-space: nowrap;
-      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .toast.success {
-      background: #0f2e24; color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-    .toast.error {
-      background: #2d1a1a; color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.25);
-    }
+    /* NHIỆM VỤ 5M */
+    .step-box { background: rgba(30, 36, 52, 0.8); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; padding: 14px 16px; text-align: left; margin-bottom: 12px; }
+    .step-num { font-size: 0.7rem; font-weight: 700; color: #7c8cff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .step-text { font-size: 0.88rem; color: #e2e8f0; line-height: 1.5; }
+    .keyword-highlight { display: inline-block; margin-top: 8px; padding: 6px 14px; background: rgba(79, 95, 217, 0.25); border: 1px solid rgba(79, 95, 217, 0.4); border-radius: 100px; color: #a5b4fc; font-weight: 600; font-size: 0.9rem; }
+    .google-btn { display: inline-block; margin-top: 8px; padding: 10px 20px; border-radius: 100px; background: #fff; color: #1a1f2f; font-weight: 600; font-size: 0.82rem; text-decoration: none; }
+    .success-badge { display: inline-block; padding: 6px 14px; background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 100px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
 
     /* Modal */
-    .modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 1000;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-overlay.show { display: flex; }
-    .modal {
-      width: 100%; max-width: 480px;
-      background: rgba(18, 22, 34, 0.98);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 28px; padding: 28px;
-      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-      animation: slideUp 0.3s ease;
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .modal h2 {
-      font-size: 1.2rem; font-weight: 600;
-      color: #fff; margin-bottom: 16px;
-    }
-    .modal-input {
-      width: 100%; padding: 14px 18px;
-      border-radius: 16px; background: rgba(30, 36, 52, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f1f5f9; font-size: 0.9rem;
-      outline: none; margin-bottom: 16px;
-      font-family: inherit;
-    }
-    .modal-input:focus {
-      border-color: #4f5fd9;
-      box-shadow: 0 0 0 3px rgba(79, 95, 217, 0.15);
-    }
+    .modal { width: 100%; max-width: 440px; background: rgba(18, 22, 34, 0.98); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 26px; }
+    .modal h2 { font-size: 1.15rem; color: #fff; margin-bottom: 16px; }
+    .modal-input { width: 100%; padding: 14px 18px; border-radius: 16px; background: rgba(30, 36, 52, 0.9); border: 1px solid rgba(255, 255, 255, 0.08); color: #f1f5f9; font-size: 0.9rem; outline: none; margin-bottom: 14px; }
     .modal-actions { display: flex; gap: 10px; }
-    .modal-actions .btn { flex: 1; }
+    .modal-actions .btn { flex: 1; padding: 13px; }
 
-    /* Redirect page */
-    .redirect-page {
-      display: none;
-      align-items: center; justify-content: center;
-      min-height: 100vh; padding: 20px;
-    }
-    .redirect-page.show { display: flex; }
-    .redirect-card {
-      background: rgba(18, 22, 34, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 28px; padding: 40px;
-      text-align: center; max-width: 460px;
-      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-      animation: slideUp 0.3s ease;
-    }
-    .redirect-card h2 {
-      color: #fff; font-size: 1.2rem;
-      margin-bottom: 10px; font-weight: 600;
-    }
-    .redirect-card p {
-      color: #64748b; font-size: 0.85rem;
-      margin-bottom: 20px;
-    }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); padding: 13px 22px; border-radius: 60px; font-size: 0.85rem; font-weight: 500; z-index: 9999; transition: all 0.3s ease; pointer-events: none; white-space: nowrap; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #0f2e24; color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.25); }
+    .toast.error { background: #2d1a1a; color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.25); }
 
     @media (max-width: 600px) {
-      body { padding: 16px 12px; }
+      body { padding: 14px 10px; }
       .app-header h1 { font-size: 1.7rem; }
-      .shortener-box { padding: 20px; border-radius: 22px; }
+      .box { padding: 18px; border-radius: 22px; }
       .input-group { flex-direction: column; }
       .btn-primary { width: 100%; }
-      .link-card { padding: 14px; }
-      .link-actions { width: 100%; justify-content: flex-end; }
       .countdown-number { font-size: 2.8rem; }
-      .verify-code-display { font-size: 1.8rem; letter-spacing: 4px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ================= GIAO DIỆN CHÍNH ================= -->
   <div id="appView" class="app">
     <div class="app-header">
       <h1>BANG<span>5M</span></h1>
-      <p>Rút gọn link · API cho website khác · Xác minh 40s</p>
+      <p>Rút gọn link · API máy chủ · Nhiệm vụ 5M</p>
     </div>
 
-    <!-- Tabs -->
     <div class="tabs">
       <button class="tab active" data-tab="shorten">Rút gọn link</button>
       <button class="tab" data-tab="api">API máy chủ</button>
       <button class="tab" data-tab="history">Lịch sử</button>
     </div>
 
-    <!-- TAB: Rút gọn link -->
+    <!-- TAB RÚT GỌN -->
     <div class="panel active" data-panel="shorten">
-      <div class="shortener-box">
+      <div class="box">
         <div class="input-group">
-          <input type="text" id="urlInput" class="url-input"
-                 placeholder="Dán link dài vào đây..." autocomplete="off">
+          <input type="text" id="urlInput" class="url-input" placeholder="Dán link dài vào đây..." autocomplete="off">
           <button class="btn btn-primary" id="shortenBtn">Rút gọn</button>
         </div>
         <div class="loading" id="loading">
@@ -442,9 +137,7 @@
           <div class="result-title">Link rút gọn của bạn</div>
           <div class="result-row">
             <div class="result-label">Link ngắn</div>
-            <div class="result-value">
-              <a id="resShort" href="#" target="_blank" rel="noopener"></a>
-            </div>
+            <div class="result-value"><a id="resShort" href="#" target="_blank"></a></div>
             <button class="copy-btn" id="copyShort">Copy</button>
           </div>
           <div class="result-row">
@@ -455,35 +148,31 @@
       </div>
     </div>
 
-    <!-- TAB: API -->
+    <!-- TAB API -->
     <div class="panel" data-panel="api">
-      <div class="shortener-box">
+      <div class="box">
         <div class="section-title">
           <span>API Key của bạn</span>
           <button class="btn btn-primary" id="newApiBtn" style="padding: 10px 18px; font-size: 0.8rem;">Tạo API Key mới</button>
         </div>
         <div id="apiList"></div>
-        <div class="empty-state" id="apiEmpty" style="display: none;">
-          Chưa có API key. Nhấn "Tạo API Key mới".
-        </div>
+        <div class="empty-state" id="apiEmpty" style="display: none;">Chưa có API key. Nhấn "Tạo API Key mới".</div>
 
-        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);">
-          <div class="section-title">
-            <span>Hướng dẫn sử dụng API</span>
-          </div>
-          <div style="background: rgba(30,36,52,0.9); border-radius: 16px; padding: 16px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.7;">
-            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 8px;">Endpoint:</div>
-            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;">
+        <div style="margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.06);">
+          <div class="section-title"><span>Hướng dẫn API</span></div>
+          <div style="background: rgba(30,36,52,0.9); border-radius: 16px; padding: 16px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.7;">
+            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 6px;">Endpoint:</div>
+            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;">
               POST https://umisidcccpgmqudfoyfc.supabase.co/rest/v1/rpc/api_create_short_link
             </div>
-            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 8px;">Headers:</div>
-            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px; margin-bottom: 12px;">
+            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 6px;">Headers:</div>
+            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;">
               apikey: sb_publishable_o3KnBaYYYfcPNjhMB3rYIQ_sEMngho0<br>
               Authorization: Bearer sb_publishable_o3KnBaYYYfcPNjhMB3rYIQ_sEMngho0<br>
               Content-Type: application/json
             </div>
-            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 8px;">Body:</div>
-            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;">
+            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 6px;">Body:</div>
+            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
               { "p_api_key": "b5m_...", "p_url": "https://example.com" }
             </div>
           </div>
@@ -491,52 +180,94 @@
       </div>
     </div>
 
-    <!-- TAB: Lịch sử -->
+    <!-- TAB LỊCH SỬ -->
     <div class="panel" data-panel="history">
-      <div class="shortener-box">
+      <div class="box">
         <div class="section-title">
           <span>Link đã tạo</span>
           <span class="count" id="linkCount">0</span>
         </div>
         <div class="links-list" id="linksList"></div>
-        <div class="empty-state" id="emptyState" style="display: none;">
-          Chưa có link nào. Hãy tạo link đầu tiên!
-        </div>
+        <div class="empty-state" id="emptyState" style="display: none;">Chưa có link nào.</div>
       </div>
     </div>
   </div>
 
-  <!-- ================= REDIRECT PAGE ================= -->
-  <div id="redirectView" class="redirect-page">
-    <div class="redirect-card" id="redirectCard">
-      <div class="countdown-box show" id="countdownBox" style="margin-top: 0; border: none; background: transparent; padding: 0;">
+  <!-- ================= VIEW: LINK RÚT GỌN (?c=CODE) ================= -->
+  <div id="redirectView" class="full-view">
+    <div class="full-card" id="redirectCard">
+      <div id="countdownSection">
+        <h2>Đang chuẩn bị mã xác minh</h2>
+        <p>Vui lòng chờ 40 giây để nhận mã 6 chữ số</p>
         <div class="countdown-number" id="countdownNumber">40</div>
-        <div class="countdown-label">Vui lòng chờ để nhận mã xác minh</div>
-        <div class="countdown-progress">
-          <div class="countdown-fill" id="countdownFill"></div>
-        </div>
-        <div class="countdown-hint">Mã xác minh sẽ hiện sau khi đếm ngược kết thúc</div>
+        <div class="countdown-progress"><div class="countdown-fill" id="countdownFill"></div></div>
       </div>
 
-      <div class="verify-box" id="verifyBox" style="margin-top: 0; border: none; background: transparent; padding: 0;">
-        <div class="verify-title">Nhập mã xác minh</div>
-        <div class="verify-subtitle">Nhập mã 6 chữ số để truy cập link đích</div>
-        <input type="text" id="verifyInput" class="verify-input"
-               placeholder="000000" maxlength="6" inputmode="numeric">
-        <br>
-        <button class="verify-btn" id="verifyBtn">Xác nhận truy cập</button>
+      <div id="verifySection" style="display: none;">
+        <h2>Nhập mã xác minh</h2>
+        <p>Nhập mã 6 chữ số để truy cập link gốc</p>
+        <input type="text" id="verifyInput" class="verify-input" placeholder="000000" maxlength="6" inputmode="numeric"><br>
+        <button class="btn btn-primary" id="verifyBtn" style="width: 100%;">Xác nhận truy cập</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal -->
+  <!-- ================= VIEW: NHIỆM VỤ 5M (?task=TASK_ID) ================= -->
+  <div id="taskView" class="full-view">
+    <div class="full-card" id="taskCard">
+      <!-- Bước 1 & 2 -->
+      <div id="taskStep1">
+        <h2>Nhiệm vụ BANG5M</h2>
+        <p>Thực hiện lần lượt các bước bên dưới để nhận link đích</p>
+
+        <div class="step-box">
+          <div class="step-num">Bước 1</div>
+          <div class="step-text">Truy cập vào Google</div>
+          <a id="googleLink" class="google-btn" href="https://www.google.com" target="_blank" rel="noopener">Mở Google</a>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">Bước 2</div>
+          <div class="step-text">
+            Nhập từ khóa do máy chủ gửi:
+            <div><span class="keyword-highlight" id="taskKeyword">—</span></div>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">Bước 3</div>
+          <div class="step-text">Tìm website có khung <b>5M</b>, lấy mã rồi nhập vào ô bên dưới.</div>
+        </div>
+
+        <input type="text" id="taskCodeInput" class="verify-input" placeholder="MÃ 5M" maxlength="5" style="text-transform: uppercase;"><br>
+        <button class="btn btn-primary" id="taskVerifyBtn" style="width: 100%;">Xác nhận mã 5M</button>
+      </div>
+
+      <!-- Thành công + đếm ngược 5s -->
+      <div id="taskStep2" style="display: none;">
+        <div class="success-badge">LIÊN KẾT THÀNH CÔNG</div>
+        <h2>Đang tạo link gốc...</h2>
+        <p>Vui lòng chờ <b id="taskCountdownNum">5</b> giây</p>
+        <div class="countdown-progress"><div class="countdown-fill" id="taskCountdownFill"></div></div>
+      </div>
+
+      <!-- Khung lấy link -->
+      <div id="taskStep3" style="display: none;">
+        <div class="success-badge">LIÊN KẾT THÀNH CÔNG</div>
+        <h2>Link đích của bạn đã sẵn sàng</h2>
+        <p>Nhấn nút bên dưới để đến link gốc</p>
+        <a id="taskFinalLink" class="btn btn-primary" style="display: block; text-decoration: none; line-height: 1.4;" target="_blank" rel="noopener">Lấy link gốc</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal tạo API -->
   <div class="modal-overlay" id="apiModal">
     <div class="modal">
       <h2>Tạo API Key mới</h2>
-      <input type="text" id="apiLabelInput" class="modal-input"
-             placeholder="Tên gợi nhớ (vd: Website ABC)" maxlength="50">
+      <input type="text" id="apiLabelInput" class="modal-input" placeholder="Tên gợi nhớ (vd: Website ABC)" maxlength="50">
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="apiModalCancel">Hủy</button>
+        <button class="btn btn-ghost" id="apiModalCancel" style="padding: 13px; font-size: 0.9rem;">Hủy</button>
         <button class="btn btn-primary" id="apiModalCreate">Tạo</button>
       </div>
     </div>
@@ -546,47 +277,22 @@
 
   <script>
     (function() {
-      // ==================== CẤU HÌNH ====================
       const SUPABASE_URL = 'https://umisidcccpgmqudfoyfc.supabase.co/rest/v1/';
       const SUPABASE_KEY = 'sb_publishable_o3KnBaYYYfcPNjhMB3rYIQ_sEMngho0';
-      // Base URL của trang rút gọn (đổi khi deploy)
       const BASE_URL = window.location.origin + window.location.pathname;
 
-      // ==================== DOM ====================
+      // DOM chung
       const appView = document.getElementById('appView');
       const redirectView = document.getElementById('redirectView');
-      const urlInput = document.getElementById('urlInput');
-      const shortenBtn = document.getElementById('shortenBtn');
-      const loading = document.getElementById('loading');
-      const result = document.getElementById('result');
-      const resShort = document.getElementById('resShort');
-      const resOriginal = document.getElementById('resOriginal');
-      const copyShort = document.getElementById('copyShort');
-      const linksList = document.getElementById('linksList');
-      const linkCount = document.getElementById('linkCount');
-      const emptyState = document.getElementById('emptyState');
-      const apiList = document.getElementById('apiList');
-      const apiEmpty = document.getElementById('apiEmpty');
-      const newApiBtn = document.getElementById('newApiBtn');
-      const apiModal = document.getElementById('apiModal');
-      const apiLabelInput = document.getElementById('apiLabelInput');
-      const apiModalCancel = document.getElementById('apiModalCancel');
-      const apiModalCreate = document.getElementById('apiModalCreate');
-      const countdownBox = document.getElementById('countdownBox');
-      const verifyBox = document.getElementById('verifyBox');
-      const countdownNumber = document.getElementById('countdownNumber');
-      const countdownFill = document.getElementById('countdownFill');
-      const verifyInput = document.getElementById('verifyInput');
-      const verifyBtn = document.getElementById('verifyBtn');
+      const taskView = document.getElementById('taskView');
       const toast = document.getElementById('toast');
 
-      // ==================== STATE ====================
       let toastTimer = null;
       let currentShortUrl = '';
       let countdownTimer = null;
       let currentCode = null;
+      let currentTaskId = null;
 
-      // ==================== TOAST ====================
       function showToast(msg, type = 'success') {
         toast.textContent = msg;
         toast.className = `toast ${type} show`;
@@ -594,11 +300,9 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
       }
 
-      // ==================== HELPERS ====================
       function formatDate(iso) {
         const d = new Date(iso);
-        const now = new Date();
-        const diff = now - d;
+        const diff = new Date() - d;
         const mins = Math.floor(diff / 60000);
         if (mins < 1) return 'Vừa xong';
         if (mins < 60) return `${mins} phút trước`;
@@ -609,26 +313,18 @@
         return d.toLocaleDateString('vi-VN');
       }
 
-      function buildShortUrl(code) {
-        return BASE_URL + '?c=' + code;
-      }
+      function buildShortUrl(code) { return BASE_URL + '?c=' + code; }
 
       function copyText(text, label) {
-        try {
-          navigator.clipboard.writeText(text);
-          showToast(`Đã copy ${label}`);
-        } catch {
+        navigator.clipboard.writeText(text).then(() => showToast(`Đã copy ${label}`)).catch(() => {
           const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
           showToast(`Đã copy ${label}`);
-        }
+        });
       }
 
-      // ==================== API ====================
+      // Gọi RPC
       async function rpc(name, body) {
         const res = await fetch(`${SUPABASE_URL}rpc/${name}`, {
           method: 'POST',
@@ -643,398 +339,355 @@
           const err = await res.text();
           throw new Error(`${name}: ${res.status} ${err}`);
         }
-        return await res.json();
+        const data = await res.json();
+        // Trả mảng hoặc object
+        if (Array.isArray(data)) return data[0] || null;
+        return data;
       }
 
-      async function createShortLink(url) {
-        const data = await rpc('create_short_link', { p_url: url });
-        return Array.isArray(data) ? data[0] : data;
-      }
-
-      async function getShortLink(code) {
-        const data = await rpc('get_short_link', { p_code: code });
-        return Array.isArray(data) && data.length > 0 ? data[0] : null;
-      }
-
-      async function createVerifyToken(code) {
-        const data = await rpc('create_verify_token', { p_code: code });
-        return Array.isArray(data) && data.length > 0 ? data[0] : null;
-      }
-
-      async function verifyAndGetLink(code, verifyCode) {
-        const data = await rpc('verify_and_get_link', {
-          p_code: code,
-          p_verify_code: verifyCode
-        });
-        return Array.isArray(data) && data.length > 0 ? data[0] : null;
-      }
-
-      async function getShortLinks() {
-        const data = await rpc('get_short_links', { limit_count: 50 });
-        return Array.isArray(data) ? data : [];
-      }
-
-      async function deleteShortLink(code) {
-        await rpc('delete_short_link', { p_code: code });
-      }
-
-      async function createApiKey(label) {
-        const data = await rpc('create_api_key', { p_label: label });
-        return Array.isArray(data) && data.length > 0 ? data[0] : null;
-      }
-
-      async function getApiKeys() {
-        const data = await rpc('get_api_keys', {});
-        return Array.isArray(data) ? data : [];
-      }
-
-      async function deleteApiKey(key) {
-        await rpc('delete_api_key', { p_key: key });
-      }
-
-      // ==================== TẠO LINK ====================
+      // ==================== TAB RÚT GỌN ====================
       async function handleShorten() {
-        const url = urlInput.value.trim();
-        if (!url) {
-          showToast('Vui lòng nhập link', 'error');
-          return;
-        }
+        const input = document.getElementById('urlInput');
+        const url = input.value.trim();
+        if (!url) return showToast('Vui lòng nhập link', 'error');
 
-        shortenBtn.disabled = true;
-        shortenBtn.textContent = 'Đang tạo...';
-        loading.classList.add('show');
-        result.classList.remove('show');
+        const btn = document.getElementById('shortenBtn');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+
+        btn.disabled = true; btn.textContent = 'Đang tạo...';
+        loading.classList.add('show'); result.classList.remove('show');
 
         try {
-          const data = await createShortLink(url);
+          const data = await rpc('create_short_link', { p_url: url });
           loading.classList.remove('show');
 
-          const shortUrl = buildShortUrl(data.code);
+          const shortUrl = buildShortUrl(data.out_code);
           currentShortUrl = shortUrl;
 
+          const resShort = document.getElementById('resShort');
           resShort.textContent = shortUrl;
           resShort.href = shortUrl;
-          resOriginal.textContent = data.original_url;
+          document.getElementById('resOriginal').textContent = data.out_original_url;
+
           result.classList.add('show');
-
-          urlInput.value = '';
+          input.value = '';
           showToast('Tạo link thành công!');
-
           await loadLinks();
         } catch (err) {
-          console.error(err);
           loading.classList.remove('show');
           showToast('Lỗi: ' + err.message, 'error');
         } finally {
-          shortenBtn.disabled = false;
-          shortenBtn.textContent = 'Rút gọn';
+          btn.disabled = false; btn.textContent = 'Rút gọn';
         }
       }
 
       // ==================== LỊCH SỬ LINK ====================
       async function loadLinks() {
         try {
-          const items = await getShortLinks();
-          renderLinks(items);
-        } catch (err) {
-          console.warn(err.message);
-        }
+          const items = await fetch(`${SUPABASE_URL}rpc/get_short_links`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ limit_count: 50 })
+          }).then(r => r.json());
+          renderLinks(items || []);
+        } catch (err) { console.warn(err.message); }
       }
 
       function renderLinks(items) {
-        linkCount.textContent = items.length;
-        if (items.length === 0) {
-          linksList.innerHTML = '';
-          emptyState.style.display = 'block';
-          return;
+        const list = document.getElementById('linksList');
+        const count = document.getElementById('linkCount');
+        const empty = document.getElementById('emptyState');
+        count.textContent = items.length;
+
+        if (!items.length) {
+          list.innerHTML = ''; empty.style.display = 'block'; return;
         }
-        emptyState.style.display = 'none';
-        linksList.innerHTML = '';
+        empty.style.display = 'none'; list.innerHTML = '';
 
         items.forEach(item => {
           const card = document.createElement('div');
           card.className = 'link-card';
-          const shortUrl = buildShortUrl(item.code);
+          const shortUrl = buildShortUrl(item.out_code);
 
           card.innerHTML = `
             <div class="link-info">
               <div class="link-short"></div>
               <div class="link-original"></div>
-              <div class="link-stats">
-                <span>${item.clicks} lượt click</span>
-                <span>${formatDate(item.created_at)}</span>
-              </div>
+              <div class="link-stats"><span>${item.out_clicks} click</span><span>${formatDate(item.out_created_at)}</span></div>
             </div>
             <div class="link-actions">
               <button class="link-btn" data-action="copy">Copy</button>
               <button class="link-btn" data-action="open">Mở</button>
               <button class="link-btn delete" data-action="delete">Xóa</button>
-            </div>
-          `;
-
+            </div>`;
           card.querySelector('.link-short').textContent = shortUrl;
-          card.querySelector('.link-original').textContent = item.original_url;
+          card.querySelector('.link-original').textContent = item.out_original_url;
 
-          card.querySelector('[data-action="copy"]').addEventListener('click', () => {
-            copyText(shortUrl, 'link rút gọn');
-          });
-          card.querySelector('[data-action="open"]').addEventListener('click', () => {
-            window.open(shortUrl, '_blank');
-          });
-          card.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          card.querySelector('[data-action="copy"]').onclick = () => copyText(shortUrl, 'link');
+          card.querySelector('[data-action="open"]').onclick = () => window.open(shortUrl, '_blank');
+          card.querySelector('[data-action="delete"]').onclick = async () => {
             if (!confirm('Xóa link này?')) return;
             try {
-              await deleteShortLink(item.code);
+              await rpc('delete_short_link', { p_code: item.out_code });
               showToast('Đã xóa link');
               await loadLinks();
-            } catch (err) {
-              showToast('Lỗi xóa: ' + err.message, 'error');
-            }
-          });
-
-          linksList.appendChild(card);
+            } catch (e) { showToast('Lỗi xóa: ' + e.message, 'error'); }
+          };
+          list.appendChild(card);
         });
       }
 
-      // ==================== API KEY ====================
+      // ==================== API KEYS ====================
       async function loadApiKeys() {
         try {
-          const keys = await getApiKeys();
-          renderApiKeys(keys);
-        } catch (err) {
-          console.warn(err.message);
-        }
+          const keys = await fetch(`${SUPABASE_URL}rpc/get_api_keys`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({})
+          }).then(r => r.json());
+          renderApiKeys(keys || []);
+        } catch (err) { console.warn(err.message); }
       }
 
       function renderApiKeys(keys) {
-        if (keys.length === 0) {
-          apiList.innerHTML = '';
-          apiEmpty.style.display = 'block';
-          return;
-        }
-        apiEmpty.style.display = 'none';
-        apiList.innerHTML = '';
+        const list = document.getElementById('apiList');
+        const empty = document.getElementById('apiEmpty');
+        if (!keys.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none'; list.innerHTML = '';
 
         keys.forEach(k => {
           const card = document.createElement('div');
           card.className = 'api-card';
           card.innerHTML = `
             <div class="api-info">
-              <div class="api-label"></div>
+              <div class="link-short" style="color:#fff;"></div>
               <div class="api-key-value"></div>
               <div class="api-date"></div>
             </div>
             <div class="api-actions">
               <button class="link-btn" data-action="copy">Copy key</button>
               <button class="link-btn delete" data-action="delete">Xóa</button>
-            </div>
-          `;
-          card.querySelector('.api-label').textContent = k.label;
-          card.querySelector('.api-key-value').textContent = k.api_key;
-          card.querySelector('.api-date').textContent = 'Tạo: ' + formatDate(k.created_at);
+            </div>`;
+          card.querySelector('.link-short').textContent = k.out_label;
+          card.querySelector('.api-key-value').textContent = k.out_api_key;
+          card.querySelector('.api-date').textContent = 'Tạo: ' + formatDate(k.out_created_at);
 
-          card.querySelector('[data-action="copy"]').addEventListener('click', () => {
-            copyText(k.api_key, 'API key');
-          });
-          card.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          card.querySelector('[data-action="copy"]').onclick = () => copyText(k.out_api_key, 'API key');
+          card.querySelector('[data-action="delete"]').onclick = async () => {
             if (!confirm('Xóa API key này?')) return;
             try {
-              await deleteApiKey(k.api_key);
+              await rpc('delete_api_key', { p_key: k.out_api_key });
               showToast('Đã xóa API key');
               await loadApiKeys();
-            } catch (err) {
-              showToast('Lỗi: ' + err.message, 'error');
-            }
-          });
-
-          apiList.appendChild(card);
+            } catch (e) { showToast('Lỗi: ' + e.message, 'error'); }
+          };
+          list.appendChild(card);
         });
       }
 
-      // ==================== REDIRECT + COUNTDOWN ====================
-      async function handleRedirect() {
-        const params = new URLSearchParams(window.location.search);
-        const code = params.get('c');
-        if (!code) return false;
-
-        currentCode = code;
-
-        // Ẩn app, hiện redirect
+      // ==================== XỬ LÝ LINK RÚT GỌN (?c=CODE) ====================
+      async function handleShortLinkView(code) {
         appView.style.display = 'none';
         redirectView.classList.add('show');
+        currentCode = code;
 
-        // Kiểm tra link tồn tại
+        const card = document.getElementById('redirectCard');
         try {
-          const link = await getShortLink(code);
+          const link = await rpc('get_short_link', { p_code: code });
           if (!link) {
-            document.getElementById('redirectCard').innerHTML = `
-              <h2>Không tìm thấy link</h2>
-              <p>Link rút gọn không tồn tại hoặc đã bị xóa</p>
-              <a href="${BASE_URL}" style="color:#7c8cff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a>
-            `;
-            return true;
+            card.innerHTML = `<h2>Không tìm thấy link</h2><p>Link rút gọn không tồn tại hoặc đã bị xóa</p><a href="${BASE_URL}" style="color:#7c8cff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a>`;
+            return;
           }
         } catch (err) {
-          console.error(err);
-          return true;
+          card.innerHTML = `<h2>Lỗi tải link</h2><p>${err.message}</p>`;
+          return;
         }
 
-        // Bắt đầu đếm ngược 40s
-        startCountdown(40);
-
-        return true;
-      }
-
-      function startCountdown(seconds) {
-        let remaining = seconds;
-        countdownNumber.textContent = remaining;
-        countdownFill.style.width = '0%';
+        // Đếm ngược 40s
+        let remaining = 40;
+        const numEl = document.getElementById('countdownNumber');
+        const fillEl = document.getElementById('countdownFill');
+        numEl.textContent = remaining;
 
         countdownTimer = setInterval(() => {
           remaining--;
-          countdownNumber.textContent = Math.max(0, remaining);
-          const pct = ((seconds - remaining) / seconds) * 100;
-          countdownFill.style.width = pct + '%';
-
+          numEl.textContent = Math.max(0, remaining);
+          fillEl.style.width = ((40 - remaining) / 40 * 100) + '%';
           if (remaining <= 0) {
             clearInterval(countdownTimer);
-            finishCountdown();
+            document.getElementById('countdownSection').style.display = 'none';
+            document.getElementById('verifySection').style.display = 'block';
+            rpc('create_verify_token', { p_code: code }).then(token => {
+              if (token) console.log('Mã xác minh:', token.out_verify_code);
+            }).catch(console.warn);
           }
         }, 1000);
       }
 
-      async function finishCountdown() {
-        countdownBox.classList.remove('show');
-        verifyBox.classList.add('show');
+      document.getElementById('verifyBtn').onclick = async () => {
+        const input = document.getElementById('verifyInput');
+        const code = input.value.trim();
+        if (!/^\d{6}$/.test(code)) return showToast('Nhập đủ 6 chữ số', 'error');
 
-        // Gọi server tạo mã 6 số
-        try {
-          const token = await createVerifyToken(currentCode);
-          if (token) {
-            showToast('Mã xác minh đã sẵn sàng. Hãy nhập mã 6 số.', 'success');
-            // Gợi ý: hiện mã (thực tế nên gửi qua kênh khác, ở đây demo hiện luôn)
-            // Bạn có thể bỏ dòng dưới nếu muốn ẩn mã
-            console.log('Verify code:', token.verify_code);
-          }
-        } catch (err) {
-          console.error(err);
-          showToast('Không tạo được mã xác minh: ' + err.message, 'error');
-        }
-      }
-
-      // ==================== VERIFY ====================
-      async function handleVerify() {
-        const code = verifyInput.value.trim();
-        if (!code || code.length !== 6) {
-          showToast('Nhập đủ 6 chữ số', 'error');
-          return;
-        }
-        if (!/^\d{6}$/.test(code)) {
-          showToast('Mã chỉ gồm chữ số', 'error');
-          return;
-        }
-
-        verifyBtn.disabled = true;
-        verifyBtn.textContent = 'Đang xác minh...';
+        const btn = document.getElementById('verifyBtn');
+        btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
 
         try {
-          const res = await verifyAndGetLink(currentCode, code);
-          if (res && res.success) {
-            showToast('Xác minh thành công. Đang chuyển hướng...', 'success');
-            document.getElementById('redirectCard').innerHTML = `
-              <h2>Đang chuyển hướng...</h2>
-              <p>Vui lòng chờ</p>
-              <div class="spinner" style="margin: 16px auto 0;"></div>
-            `;
-            setTimeout(() => {
-              window.location.replace(res.original_url);
-            }, 800);
+          const res = await rpc('verify_and_get_link', { p_code: currentCode, p_verify_code: code });
+          if (res && res.out_success) {
+            showToast('Thành công! Đang chuyển hướng...', 'success');
+            document.getElementById('redirectCard').innerHTML = `<h2>Đang chuyển hướng...</h2><div class="spinner" style="margin: 16px auto 0;"></div>`;
+            setTimeout(() => { window.location.replace(res.out_original_url); }, 700);
           } else {
-            showToast(res?.message || 'Mã không đúng', 'error');
-            verifyBtn.disabled = false;
-            verifyBtn.textContent = 'Xác nhận truy cập';
-          }
-        } catch (err) {
-          console.error(err);
-          showToast('Lỗi xác minh: ' + err.message, 'error');
-          verifyBtn.disabled = false;
-          verifyBtn.textContent = 'Xác nhận truy cập';
-        }
-      }
-
-      // ==================== TABS ====================
-      document.querySelectorAll('.tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-          tab.classList.add('active');
-          const target = tab.dataset.tab;
-          document.querySelector(`[data-panel="${target}"]`).classList.add('active');
-          if (target === 'api') loadApiKeys();
-          if (target === 'history') loadLinks();
-        });
-      });
-
-      // ==================== MODAL ====================
-      newApiBtn.addEventListener('click', () => {
-        apiLabelInput.value = '';
-        apiModal.classList.add('show');
-        setTimeout(() => apiLabelInput.focus(), 50);
-      });
-
-      apiModalCancel.addEventListener('click', () => {
-        apiModal.classList.remove('show');
-      });
-
-      apiModalCreate.addEventListener('click', async () => {
-        const label = apiLabelInput.value.trim() || 'Không tên';
-        apiModalCreate.disabled = true;
-        apiModalCreate.textContent = 'Đang tạo...';
-        try {
-          const result = await createApiKey(label);
-          if (result) {
-            showToast('Đã tạo API key!');
-            apiModal.classList.remove('show');
-            await loadApiKeys();
+            showToast(res?.out_message || 'Mã không đúng', 'error');
+            btn.disabled = false; btn.textContent = 'Xác nhận truy cập';
           }
         } catch (err) {
           showToast('Lỗi: ' + err.message, 'error');
-        } finally {
-          apiModalCreate.disabled = false;
-          apiModalCreate.textContent = 'Tạo';
+          btn.disabled = false; btn.textContent = 'Xác nhận truy cập';
         }
-      });
+      };
 
-      // ==================== EVENTS ====================
-      shortenBtn.addEventListener('click', handleShorten);
-      urlInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          handleShorten();
-        }
-      });
-      copyShort.addEventListener('click', () => {
-        if (currentShortUrl) copyText(currentShortUrl, 'link rút gọn');
-      });
-
-      verifyBtn.addEventListener('click', handleVerify);
-      verifyInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          handleVerify();
-        }
-      });
-      verifyInput.addEventListener('input', (e) => {
+      document.getElementById('verifyInput').addEventListener('input', e => {
         e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
       });
 
+      // ==================== XỬ LÝ NHIỆM VỤ (?task=TASK_ID) ====================
+      async function handleTaskView(taskId) {
+        appView.style.display = 'none';
+        taskView.classList.add('show');
+        currentTaskId = taskId;
+
+        const card = document.getElementById('taskCard');
+        try {
+          const task = await rpc('get_task', { p_task_id: taskId });
+          if (!task) {
+            card.innerHTML = `<h2>Nhiệm vụ không tồn tại</h2><p>Nhiệm vụ đã bị xóa hoặc không còn hiệu lực</p><a href="${BASE_URL}" style="color:#7c8cff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a>`;
+            return;
+          }
+          document.getElementById('taskKeyword').textContent = task.out_keyword;
+          document.getElementById('googleLink').href = `https://www.google.com/search?q=${encodeURIComponent(task.out_keyword)}`;
+        } catch (err) {
+          card.innerHTML = `<h2>Lỗi tải nhiệm vụ</h2><p>${err.message}</p>`;
+        }
+      }
+
+      document.getElementById('taskVerifyBtn').onclick = async () => {
+        const input = document.getElementById('taskCodeInput');
+        const code = input.value.trim().toUpperCase();
+        if (!code) return showToast('Nhập mã 5M', 'error');
+
+        const btn = document.getElementById('taskVerifyBtn');
+        btn.disabled = true; btn.textContent = 'Đang xác minh...';
+
+        try {
+          const res = await rpc('verify_task', { p_task_id: currentTaskId, p_code: code });
+          if (res && res.out_success) {
+            // Ẩn bước 1, hiện thành công + đếm ngược 5s
+            document.getElementById('taskStep1').style.display = 'none';
+            document.getElementById('taskStep2').style.display = 'block';
+
+            let remaining = 5;
+            const numEl = document.getElementById('taskCountdownNum');
+            const fillEl = document.getElementById('taskCountdownFill');
+
+            const t = setInterval(() => {
+              remaining--;
+              numEl.textContent = Math.max(0, remaining);
+              fillEl.style.width = ((5 - remaining) / 5 * 100) + '%';
+              if (remaining <= 0) {
+                clearInterval(t);
+                document.getElementById('taskStep2').style.display = 'none';
+                document.getElementById('taskStep3').style.display = 'block';
+                const finalLink = document.getElementById('taskFinalLink');
+                finalLink.href = res.out_target_url;
+              }
+            }, 1000);
+          } else {
+            showToast(res?.out_message || 'Mã 5M không đúng', 'error');
+            btn.disabled = false; btn.textContent = 'Xác nhận mã 5M';
+          }
+        } catch (err) {
+          showToast('Lỗi: ' + err.message, 'error');
+          btn.disabled = false; btn.textContent = 'Xác nhận mã 5M';
+        }
+      };
+
+      document.getElementById('taskCodeInput').addEventListener('input', e => {
+        e.target.value = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 5);
+      });
+
+      // ==================== TABS ====================
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.onclick = () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelector(`[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+          if (tab.dataset.tab === 'api') loadApiKeys();
+          if (tab.dataset.tab === 'history') loadLinks();
+        };
+      });
+
+      // ==================== MODAL API ====================
+      document.getElementById('newApiBtn').onclick = () => {
+        document.getElementById('apiLabelInput').value = '';
+        document.getElementById('apiModal').classList.add('show');
+      };
+      document.getElementById('apiModalCancel').onclick = () => {
+        document.getElementById('apiModal').classList.remove('show');
+      };
+      document.getElementById('apiModalCreate').onclick = async () => {
+        const label = document.getElementById('apiLabelInput').value.trim() || 'Không tên';
+        const btn = document.getElementById('apiModalCreate');
+        btn.disabled = true; btn.textContent = 'Đang tạo...';
+        try {
+          await rpc('create_api_key', { p_label: label });
+          showToast('Đã tạo API Key!');
+          document.getElementById('apiModal').classList.remove('show');
+          await loadApiKeys();
+        } catch (err) {
+          showToast('Lỗi: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Tạo';
+        }
+      };
+
+      // ==================== SỰ KIỆN CHÍNH ====================
+      document.getElementById('shortenBtn').onclick = handleShorten;
+      document.getElementById('urlInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); handleShorten(); }
+      });
+      document.getElementById('copyShort').onclick = () => {
+        if (currentShortUrl) copyText(currentShortUrl, 'link rút gọn');
+      };
+
       // ==================== INIT ====================
       (async function init() {
-        const isRedirect = await handleRedirect();
-        if (isRedirect) return;
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('c');
+        const task = params.get('task');
+
+        if (code) {
+          await handleShortLinkView(code);
+          return;
+        }
+        if (task) {
+          await handleTaskView(task);
+          return;
+        }
 
         await loadLinks();
-        urlInput.focus();
+        document.getElementById('urlInput').focus();
       })();
     })();
   </script>
