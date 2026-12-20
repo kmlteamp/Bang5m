@@ -30,7 +30,6 @@
     .btn-primary:hover:not(:disabled) { transform: translateY(-1px); background: linear-gradient(145deg, #5f6fe9, #4a5bd0); }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-ghost { background: rgba(30, 36, 52, 0.9); color: #cbd5e1; padding: 10px 18px; font-size: 0.8rem; }
-    .btn-danger { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border-color: rgba(239, 68, 68, 0.25); padding: 10px 18px; font-size: 0.8rem; }
 
     .result { display: none; background: rgba(15, 46, 36, 0.5); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 18px; padding: 16px; margin-top: 16px; }
     .result.show { display: block; }
@@ -55,35 +54,206 @@
     .link-btn.delete:hover { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
     .empty-state { text-align: center; padding: 50px 20px; color: #64748b; font-size: 0.9rem; }
-
     .loading { display: none; text-align: center; padding: 20px; }
     .loading.show { display: block; }
     .spinner { width: 40px; height: 40px; margin: 0 auto 12px; border: 3px solid rgba(124, 140, 255, 0.15); border-top-color: #7c8cff; border-radius: 50%; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-text { font-size: 0.85rem; color: #94a3b8; }
 
-    /* VIEW FULL SCREEN CHO LINK RÚT GỌN & NHIỆM VỤ */
-    .full-view { display: none; align-items: center; justify-content: center; min-height: 90vh; }
+    /* ================= GIAO DIỆN NHIỆM VỤ GIỐNG ẢNH ================= */
+    .full-view { display: none; align-items: center; justify-content: center; min-height: 90vh; padding: 10px 0; }
     .full-view.show { display: flex; }
-    .full-card { width: 100%; max-width: 460px; background: rgba(18, 22, 34, 0.96); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 30px; text-align: center; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); }
-    .full-card h2 { font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
-    .full-card p { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; line-height: 1.5; }
 
-    .countdown-number { font-size: 3.4rem; font-weight: 700; background: linear-gradient(135deg, #7c8cff, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 8px; }
-    .countdown-progress { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 100px; overflow: hidden; margin: 14px 0; }
-    .countdown-fill { height: 100%; background: linear-gradient(90deg, #4f5fd9, #a78bfa); width: 0%; transition: width 0.2s linear; }
+    .task-page {
+      width: 100%; max-width: 480px;
+      background: #ffffff; color: #222;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-    .verify-input { width: 200px; padding: 14px; border-radius: 100px; background: rgba(30, 36, 52, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; font-size: 1.1rem; text-align: center; letter-spacing: 4px; outline: none; font-family: monospace; margin-bottom: 14px; }
+    .task-banner {
+      background: linear-gradient(120deg, #0066ff 0%, #0088ff 60%, #00aaff 100%);
+      color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .task-banner h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+    .task-menu-btn {
+      background: rgba(255,255,255,0.95); color: #0066ff;
+      width: 38px; height: 32px; border-radius: 6px;
+      border: none; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
 
-    /* NHIỆM VỤ 5M */
-    .step-box { background: rgba(30, 36, 52, 0.8); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; padding: 14px 16px; text-align: left; margin-bottom: 12px; }
-    .step-num { font-size: 0.7rem; font-weight: 700; color: #7c8cff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .step-text { font-size: 0.88rem; color: #e2e8f0; line-height: 1.5; }
-    .keyword-highlight { display: inline-block; margin-top: 8px; padding: 6px 14px; background: rgba(79, 95, 217, 0.25); border: 1px solid rgba(79, 95, 217, 0.4); border-radius: 100px; color: #a5b4fc; font-weight: 600; font-size: 0.9rem; }
-    .google-btn { display: inline-block; margin-top: 8px; padding: 10px 20px; border-radius: 100px; background: #fff; color: #1a1f2f; font-weight: 600; font-size: 0.82rem; text-decoration: none; }
-    .success-badge { display: inline-block; padding: 6px 14px; background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 100px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
+    .task-body { padding: 20px 16px 28px; text-align: center; }
 
-    /* Modal */
+    .task-heading-blue {
+      color: #0099ff; font-size: 0.92rem; font-weight: 700;
+      text-align: left; margin: 0 0 10px 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .task-code-input {
+      width: 100%; padding: 13px 16px;
+      border: 1px solid #d0d7de; border-radius: 8px;
+      font-size: 1rem; color: #222; outline: none;
+      margin-bottom: 14px; background: #fff;
+    }
+    .task-code-input:focus { border-color: #0099ff; box-shadow: 0 0 0 2px rgba(0,153,255,0.15); }
+
+    /* Khung giả lập reCAPTCHA */
+    .recaptcha-box {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 300px; margin: 0 auto 12px;
+      background: #f9f9f9; border: 1px solid #d3d3d3;
+      border-radius: 4px; padding: 10px 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      cursor: pointer; user-select: none;
+    }
+    .recaptcha-left { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .recaptcha-check {
+      width: 24px; height: 24px; border: 2px solid #555;
+      border-radius: 3px; background: #fff; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #009e0f; font-weight: 900;
+    }
+    .recaptcha-box.checked .recaptcha-check {
+      border-color: #009e0f; background: #e9f9ea;
+    }
+    .recaptcha-text { font-size: 0.82rem; color: #222; line-height: 1.2; }
+    .recaptcha-sub { font-size: 0.6rem; color: #555; margin-top: 2px; }
+    .recaptcha-logo { text-align: center; font-size: 0.58rem; color: #555; line-height: 1.1; }
+    .recaptcha-logo b { display: block; font-size: 1rem; color: #4285f4; }
+
+    .session-timer {
+      color: #e53935; font-style: italic; font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .continue-btn {
+      display: inline-block; width: 190px; padding: 10px 14px;
+      background: #7ed957; color: #fff; font-size: 0.85rem;
+      font-weight: 600; border: none; border-radius: 4px;
+      cursor: pointer; margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      transition: all 0.2s;
+    }
+    .continue-btn:hover:not(:disabled) { background: #6bc746; }
+    .continue-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Hướng dẫn */
+    .guide-title {
+      color: #0099ff; font-size: 0.9rem; font-weight: 700;
+      text-align: left; margin-bottom: 6px;
+    }
+    .guide-warning {
+      color: #e53935; font-style: italic; font-weight: 700;
+      font-size: 0.82rem; text-align: left; margin-bottom: 12px;
+    }
+
+    .guide-note-box {
+      border: 1px dashed #999; background: #f7f9fc;
+      padding: 10px 12px; text-align: left; font-size: 0.8rem;
+      line-height: 1.6; margin-bottom: 14px; color: #222;
+    }
+    .guide-note-box .blue { color: #0055cc; font-weight: 600; }
+    .guide-note-box .bold { font-weight: 700; }
+
+    .guide-step {
+      text-align: left; font-size: 0.85rem; line-height: 1.6;
+      margin-bottom: 10px; color: #222;
+    }
+    .guide-step .red { color: #e53935; font-weight: 700; }
+    .guide-step .green { color: #2e7d32; font-weight: 700; }
+
+    /* Giả lập Google */
+    .google-mock { margin: 10px 0 14px; }
+    .google-logo-text {
+      font-size: 2rem; font-weight: 700; letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .google-logo-text span:nth-child(1) { color: #4285F4; }
+    .google-logo-text span:nth-child(2) { color: #EA4335; }
+    .google-logo-text span:nth-child(3) { color: #FBBC05; }
+    .google-logo-text span:nth-child(4) { color: #4285F4; }
+    .google-logo-text span:nth-child(5) { color: #34A853; }
+    .google-logo-text span:nth-child(6) { color: #EA4335; }
+
+    .google-search-mock {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid #dfe1e5; border-radius: 100px;
+      padding: 10px 16px; margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(32,33,36,0.15);
+      font-size: 0.9rem; color: #222; text-align: left;
+    }
+    .google-search-mock .mag { color: #9aa0a6; font-size: 1rem; margin-right: 8px; }
+    .google-search-mock .query { flex: 1; font-weight: 500; }
+
+    .guide-step-3 {
+      text-align: left; font-size: 0.85rem; line-height: 1.7;
+      margin-bottom: 8px; color: #222;
+    }
+    .guide-step-3 .red { color: #e53935; font-weight: 700; }
+
+    /* Kết quả Google */
+    .google-result-card {
+      border: 1px solid #e0e0e0; border-radius: 6px;
+      padding: 12px 14px; text-align: left; margin-bottom: 14px;
+      background: #fff;
+    }
+    .result-site {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+    }
+    .site-icon {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #ffebee; color: #e53935;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700;
+    }
+    .site-name { font-size: 0.85rem; font-weight: 700; color: #222; }
+    .site-url { font-size: 0.75rem; color: #555; margin-bottom: 6px; }
+    .site-title-link {
+      font-size: 1rem; color: #1a0dab; font-weight: 500;
+      text-decoration: none; display: block; cursor: pointer;
+    }
+    .site-title-link:hover { text-decoration: underline; }
+
+    /* Bước 2: Xác nhận thành công + đếm ngược 5s */
+    .task-success-box {
+      padding: 24px 16px; text-align: center;
+    }
+    .success-banner {
+      display: inline-block; padding: 8px 18px;
+      background: #e8f5e9; color: #2e7d32;
+      border: 1px solid #a5d6a7; border-radius: 100px;
+      font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;
+    }
+    .success-title {
+      font-size: 1.1rem; font-weight: 700; color: #222;
+      margin-bottom: 8px;
+    }
+    .success-sub { font-size: 0.85rem; color: #555; margin-bottom: 16px; }
+    .countdown-5s {
+      font-size: 2.6rem; font-weight: 800; color: #0099ff;
+      margin-bottom: 12px;
+    }
+    .progress-5s {
+      width: 100%; height: 8px; background: #e0e0e0;
+      border-radius: 100px; overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-5s-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #0099ff, #4f5fd9);
+      transition: width 0.2s linear;
+    }
+    .final-link-btn {
+      display: block; width: 100%; padding: 15px;
+      background: linear-gradient(145deg, #4f5fd9, #3b4bc0);
+      color: #fff; font-size: 1rem; font-weight: 700;
+      border-radius: 10px; text-decoration: none;
+      box-shadow: 0 8px 20px -6px rgba(79,95,217,0.6);
+    }
+    .final-link-btn:hover { background: linear-gradient(145deg, #5f6fe9, #4a5bd0); }
+
+    /* Modal & Toast */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-overlay.show { display: flex; }
     .modal { width: 100%; max-width: 440px; background: rgba(18, 22, 34, 0.98); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 26px; }
@@ -98,12 +268,12 @@
     .toast.error { background: #2d1a1a; color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.25); }
 
     @media (max-width: 600px) {
-      body { padding: 14px 10px; }
+      body { padding: 10px 8px; }
       .app-header h1 { font-size: 1.7rem; }
       .box { padding: 18px; border-radius: 22px; }
       .input-group { flex-direction: column; }
       .btn-primary { width: 100%; }
-      .countdown-number { font-size: 2.8rem; }
+      .task-page { border-radius: 10px; }
     }
   </style>
 </head>
@@ -157,26 +327,6 @@
         </div>
         <div id="apiList"></div>
         <div class="empty-state" id="apiEmpty" style="display: none;">Chưa có API key. Nhấn "Tạo API Key mới".</div>
-
-        <div style="margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.06);">
-          <div class="section-title"><span>Hướng dẫn API</span></div>
-          <div style="background: rgba(30,36,52,0.9); border-radius: 16px; padding: 16px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.7;">
-            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 6px;">Endpoint:</div>
-            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;">
-              POST https://umisidcccpgmqudfoyfc.supabase.co/rest/v1/rpc/api_create_short_link
-            </div>
-            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 6px;">Headers:</div>
-            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;">
-              apikey: sb_publishable_o3KnBaYYYfcPNjhMB3rYIQ_sEMngho0<br>
-              Authorization: Bearer sb_publishable_o3KnBaYYYfcPNjhMB3rYIQ_sEMngho0<br>
-              Content-Type: application/json
-            </div>
-            <div style="color: #7c8cff; font-weight: 600; margin-bottom: 6px;">Body:</div>
-            <div style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
-              { "p_api_key": "b5m_...", "p_url": "https://example.com" }
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -195,68 +345,121 @@
 
   <!-- ================= VIEW: LINK RÚT GỌN (?c=CODE) ================= -->
   <div id="redirectView" class="full-view">
-    <div class="full-card" id="redirectCard">
-      <div id="countdownSection">
-        <h2>Đang chuẩn bị mã xác minh</h2>
-        <p>Vui lòng chờ 40 giây để nhận mã 6 chữ số</p>
-        <div class="countdown-number" id="countdownNumber">40</div>
-        <div class="countdown-progress"><div class="countdown-fill" id="countdownFill"></div></div>
+    <div class="task-page">
+      <div class="task-banner">
+        <h1>BANG5M</h1>
+        <button class="task-menu-btn">☰</button>
       </div>
-
-      <div id="verifySection" style="display: none;">
-        <h2>Nhập mã xác minh</h2>
-        <p>Nhập mã 6 chữ số để truy cập link gốc</p>
-        <input type="text" id="verifyInput" class="verify-input" placeholder="000000" maxlength="6" inputmode="numeric"><br>
-        <button class="btn btn-primary" id="verifyBtn" style="width: 100%;">Xác nhận truy cập</button>
+      <div class="task-body" id="redirectCard">
+        <div id="countdownSection">
+          <div class="task-heading-blue">VUI LÒNG CHỜ ĐỂ NHẬN MÃ XÁC MINH</div>
+          <div class="countdown-number" id="countdownNumber" style="font-size:2.8rem;font-weight:800;color:#0099ff;margin:14px 0;">40</div>
+          <div class="progress-5s"><div class="progress-5s-fill" id="countdownFill"></div></div>
+        </div>
+        <div id="verifySection" style="display:none;">
+          <div class="task-heading-blue">VUI LÒNG NHẬP MÃ ĐỂ TIẾP TỤC TỚI TRANG ĐÍCH</div>
+          <input type="text" id="verifyInput" class="task-code-input" placeholder="Nhập mã" maxlength="6" inputmode="numeric">
+          <button class="continue-btn" id="verifyBtn">Click vào đây để tiếp tục</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= VIEW: NHIỆM VỤ 5M (?task=TASK_ID) ================= -->
+  <!-- ================= VIEW: NHIỆM VỤ 5M (?task=TASK_ID) GIỐNG ẢNH ================= -->
   <div id="taskView" class="full-view">
-    <div class="full-card" id="taskCard">
-      <!-- Bước 1 & 2 -->
-      <div id="taskStep1">
-        <h2>Nhiệm vụ BANG5M</h2>
-        <p>Thực hiện lần lượt các bước bên dưới để nhận link đích</p>
+    <div class="task-page" id="taskCard">
+      <div class="task-banner">
+        <h1>BANG5M</h1>
+        <button class="task-menu-btn">☰</button>
+      </div>
 
-        <div class="step-box">
-          <div class="step-num">Bước 1</div>
-          <div class="step-text">Truy cập vào Google</div>
-          <a id="googleLink" class="google-btn" href="https://www.google.com" target="_blank" rel="noopener">Mở Google</a>
-        </div>
+      <!-- BƯỚC 1: NHẬP MÃ + HƯỚNG DẪN -->
+      <div class="task-body" id="taskStep1">
+        <div class="task-heading-blue">VUI LÒNG NHẬP MÃ ĐỂ TIẾP TỤC TỚI TRANG ĐÍCH</div>
+        <input type="text" id="taskCodeInput" class="task-code-input" placeholder="Nhập mã" maxlength="5" style="text-transform: uppercase;">
 
-        <div class="step-box">
-          <div class="step-num">Bước 2</div>
-          <div class="step-text">
-            Nhập từ khóa do máy chủ gửi:
-            <div><span class="keyword-highlight" id="taskKeyword">—</span></div>
+        <!-- reCAPTCHA giả lập -->
+        <div class="recaptcha-box" id="recaptchaBox">
+          <div class="recaptcha-left">
+            <div class="recaptcha-check" id="recaptchaCheck"></div>
+            <div>
+              <div class="recaptcha-text">Tôi không phải là người máy</div>
+              <div class="recaptcha-sub">Trang web này đang vượt quá hạn mức miễn phí của reCAPTCHA Enterprise.</div>
+            </div>
+          </div>
+          <div class="recaptcha-logo">
+            <b>🔄</b>
+            reCAPTCHA
           </div>
         </div>
 
-        <div class="step-box">
-          <div class="step-num">Bước 3</div>
-          <div class="step-text">Tìm website có khung <b>5M</b>, lấy mã rồi nhập vào ô bên dưới.</div>
+        <div class="session-timer">Thời gian phiên còn: <span id="sessionTimer">596</span></div>
+        <button class="continue-btn" id="taskVerifyBtn">Click vào đây để tiếp tục</button>
+
+        <!-- HƯỚNG DẪN LẤY MÃ -->
+        <div class="guide-title">HƯỚNG DẪN LẤY MÃ - TÌM KIẾM TỪ KHOÁ</div>
+        <div class="guide-warning">(Lưu ý: Vui lòng làm theo đúng hướng dẫn để không bị sai MÃ)</div>
+
+        <div class="guide-note-box">
+          Sử dụng <span class="blue">trình duyệt Chrome</span> để tránh gặp lỗi<br>
+          <span class="blue">KHÔNG Click vào quảng cáo</span> <span class="bold">Được tài trợ</span><br>
+          <span class="bold">KHÔNG dùng trình duyệt Ẩn danh</span>
         </div>
 
-        <input type="text" id="taskCodeInput" class="verify-input" placeholder="MÃ 5M" maxlength="5" style="text-transform: uppercase;"><br>
-        <button class="btn btn-primary" id="taskVerifyBtn" style="width: 100%;">Xác nhận mã 5M</button>
+        <div class="guide-step">
+          <b>Bước 1:</b> Mở tab mới, truy cập <span class="red">google.com</span>
+        </div>
+
+        <div class="guide-step">
+          <b>Bước 2:</b> Gõ tìm từ khóa <span class="red" id="taskKeyword">mua tim tiktok uy tín</span>
+        </div>
+
+        <!-- Giả lập Google -->
+        <div class="google-mock">
+          <div class="google-logo-text">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+          </div>
+          <div class="google-search-mock">
+            <span class="mag">🔍</span>
+            <span class="query" id="googleQueryMock">mua tim tiktok uy tín</span>
+          </div>
+        </div>
+
+        <div class="guide-step-3">
+          <b>Bước 3:</b> Bấm vào website<br>
+          <span class="red">link***.vn</span> ở trang 1
+        </div>
+
+        <!-- Kết quả Google -->
+        <div class="google-result-card">
+          <div class="result-site">
+            <div class="site-icon">♥</div>
+            <div>
+              <div class="site-name">Like.vn ❤️</div>
+              <div class="site-url">https://like.vn</div>
+            </div>
+          </div>
+          <a href="#" id="taskTargetSearchLink" class="site-title-link" target="_blank" rel="noopener">
+            Tăng. Buff Tim Tiktok Miễn Phí (Free)
+          </a>
+        </div>
       </div>
 
-      <!-- Thành công + đếm ngược 5s -->
-      <div id="taskStep2" style="display: none;">
-        <div class="success-badge">LIÊN KẾT THÀNH CÔNG</div>
-        <h2>Đang tạo link gốc...</h2>
-        <p>Vui lòng chờ <b id="taskCountdownNum">5</b> giây</p>
-        <div class="countdown-progress"><div class="countdown-fill" id="taskCountdownFill"></div></div>
+      <!-- BƯỚC 2: LIÊN KẾT THÀNH CÔNG + ĐẾM NGƯỢC 5s -->
+      <div class="task-body task-success-box" id="taskStep2" style="display: none;">
+        <div class="success-banner">LIÊN KẾT THÀNH CÔNG</div>
+        <div class="success-title">Đang tạo link gốc...</div>
+        <div class="success-sub">Vui lòng chờ trong giây lát</div>
+        <div class="countdown-5s" id="taskCountdownNum">5</div>
+        <div class="progress-5s"><div class="progress-5s-fill" id="taskCountdownFill"></div></div>
       </div>
 
-      <!-- Khung lấy link -->
-      <div id="taskStep3" style="display: none;">
-        <div class="success-badge">LIÊN KẾT THÀNH CÔNG</div>
-        <h2>Link đích của bạn đã sẵn sàng</h2>
-        <p>Nhấn nút bên dưới để đến link gốc</p>
-        <a id="taskFinalLink" class="btn btn-primary" style="display: block; text-decoration: none; line-height: 1.4;" target="_blank" rel="noopener">Lấy link gốc</a>
+      <!-- BƯỚC 3: HIỆN KHUNG LẤY LINK -->
+      <div class="task-body task-success-box" id="taskStep3" style="display: none;">
+        <div class="success-banner">LIÊN KẾT THÀNH CÔNG</div>
+        <div class="success-title">Link đích của bạn đã sẵn sàng</div>
+        <div class="success-sub">Nhấn nút bên dưới để đến trang đích</div>
+        <a id="taskFinalLink" class="final-link-btn" href="#" target="_blank" rel="noopener">Lấy link</a>
       </div>
     </div>
   </div>
@@ -265,9 +468,9 @@
   <div class="modal-overlay" id="apiModal">
     <div class="modal">
       <h2>Tạo API Key mới</h2>
-      <input type="text" id="apiLabelInput" class="modal-input" placeholder="Tên gợi nhớ (vd: Website ABC)" maxlength="50">
+      <input type="text" id="apiLabelInput" class="modal-input" placeholder="Tên gợi nhớ" maxlength="50">
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="apiModalCancel" style="padding: 13px; font-size: 0.9rem;">Hủy</button>
+        <button class="btn btn-ghost" id="apiModalCancel" style="padding:13px;font-size:0.9rem;">Hủy</button>
         <button class="btn btn-primary" id="apiModalCreate">Tạo</button>
       </div>
     </div>
@@ -281,7 +484,6 @@
       const SUPABASE_KEY = 'sb_publishable_o3KnBaYYYfcPNjhMB3rYIQ_sEMngho0';
       const BASE_URL = window.location.origin + window.location.pathname;
 
-      // DOM chung
       const appView = document.getElementById('appView');
       const redirectView = document.getElementById('redirectView');
       const taskView = document.getElementById('taskView');
@@ -290,6 +492,7 @@
       let toastTimer = null;
       let currentShortUrl = '';
       let countdownTimer = null;
+      let sessionTimer = null;
       let currentCode = null;
       let currentTaskId = null;
 
@@ -324,7 +527,6 @@
         });
       }
 
-      // Gọi RPC
       async function rpc(name, body) {
         const res = await fetch(`${SUPABASE_URL}rpc/${name}`, {
           method: 'POST',
@@ -340,7 +542,6 @@
           throw new Error(`${name}: ${res.status} ${err}`);
         }
         const data = await res.json();
-        // Trả mảng hoặc object
         if (Array.isArray(data)) return data[0] || null;
         return data;
       }
@@ -404,16 +605,13 @@
         const empty = document.getElementById('emptyState');
         count.textContent = items.length;
 
-        if (!items.length) {
-          list.innerHTML = ''; empty.style.display = 'block'; return;
-        }
+        if (!items.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
         empty.style.display = 'none'; list.innerHTML = '';
 
         items.forEach(item => {
           const card = document.createElement('div');
           card.className = 'link-card';
           const shortUrl = buildShortUrl(item.out_code);
-
           card.innerHTML = `
             <div class="link-info">
               <div class="link-short"></div>
@@ -494,25 +692,23 @@
         });
       }
 
-      // ==================== XỬ LÝ LINK RÚT GỌN (?c=CODE) ====================
+      // ==================== LINK RÚT GỌN (?c=CODE) ====================
       async function handleShortLinkView(code) {
         appView.style.display = 'none';
         redirectView.classList.add('show');
         currentCode = code;
 
-        const card = document.getElementById('redirectCard');
         try {
           const link = await rpc('get_short_link', { p_code: code });
           if (!link) {
-            card.innerHTML = `<h2>Không tìm thấy link</h2><p>Link rút gọn không tồn tại hoặc đã bị xóa</p><a href="${BASE_URL}" style="color:#7c8cff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a>`;
+            document.getElementById('redirectCard').innerHTML = `<div class="success-title" style="padding:20px;">Không tìm thấy link</div><a href="${BASE_URL}" style="color:#0099ff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a>`;
             return;
           }
         } catch (err) {
-          card.innerHTML = `<h2>Lỗi tải link</h2><p>${err.message}</p>`;
+          showToast('Lỗi tải link: ' + err.message, 'error');
           return;
         }
 
-        // Đếm ngược 40s
         let remaining = 40;
         const numEl = document.getElementById('countdownNumber');
         const fillEl = document.getElementById('countdownFill');
@@ -545,15 +741,15 @@
           const res = await rpc('verify_and_get_link', { p_code: currentCode, p_verify_code: code });
           if (res && res.out_success) {
             showToast('Thành công! Đang chuyển hướng...', 'success');
-            document.getElementById('redirectCard').innerHTML = `<h2>Đang chuyển hướng...</h2><div class="spinner" style="margin: 16px auto 0;"></div>`;
+            document.getElementById('redirectCard').innerHTML = `<div class="success-title" style="padding:20px;">Đang chuyển hướng...</div><div class="spinner" style="margin: 0 auto;"></div>`;
             setTimeout(() => { window.location.replace(res.out_original_url); }, 700);
           } else {
             showToast(res?.out_message || 'Mã không đúng', 'error');
-            btn.disabled = false; btn.textContent = 'Xác nhận truy cập';
+            btn.disabled = false; btn.textContent = 'Click vào đây để tiếp tục';
           }
         } catch (err) {
           showToast('Lỗi: ' + err.message, 'error');
-          btn.disabled = false; btn.textContent = 'Xác nhận truy cập';
+          btn.disabled = false; btn.textContent = 'Click vào đây để tiếp tục';
         }
       };
 
@@ -561,27 +757,60 @@
         e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
       });
 
-      // ==================== XỬ LÝ NHIỆM VỤ (?task=TASK_ID) ====================
+      // ==================== NHIỆM VỤ 5M (?task=TASK_ID) ====================
       async function handleTaskView(taskId) {
         appView.style.display = 'none';
         taskView.classList.add('show');
         currentTaskId = taskId;
 
-        const card = document.getElementById('taskCard');
         try {
           const task = await rpc('get_task', { p_task_id: taskId });
           if (!task) {
-            card.innerHTML = `<h2>Nhiệm vụ không tồn tại</h2><p>Nhiệm vụ đã bị xóa hoặc không còn hiệu lực</p><a href="${BASE_URL}" style="color:#7c8cff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a>`;
+            document.getElementById('taskCard').innerHTML = `<div class="task-body"><div class="success-title">Nhiệm vụ không tồn tại</div><a href="${BASE_URL}" style="color:#0099ff;text-decoration:none;font-size:0.9rem;">← Quay về BANG5M</a></div>`;
             return;
           }
+
+          // Điền từ khóa
           document.getElementById('taskKeyword').textContent = task.out_keyword;
-          document.getElementById('googleLink').href = `https://www.google.com/search?q=${encodeURIComponent(task.out_keyword)}`;
+          document.getElementById('googleQueryMock').textContent = task.out_keyword;
+
+          // Link kết quả Google trỏ tới link nhiệm vụ/link đích
+          // (Trong thực tế, link này là trang trung gian có khung 5M)
+          const targetSearch = task.out_target_url || '#';
+          document.getElementById('taskTargetSearchLink').href = targetSearch;
+
+          // Đếm ngược phiên 596s
+          let sessionRemain = 596;
+          const sessionEl = document.getElementById('sessionTimer');
+          sessionEl.textContent = sessionRemain;
+
+          clearInterval(sessionTimer);
+          sessionTimer = setInterval(() => {
+            sessionRemain--;
+            sessionEl.textContent = Math.max(0, sessionRemain);
+            if (sessionRemain <= 0) {
+              clearInterval(sessionTimer);
+              showToast('Phiên đã hết hạn', 'error');
+            }
+          }, 1000);
         } catch (err) {
-          card.innerHTML = `<h2>Lỗi tải nhiệm vụ</h2><p>${err.message}</p>`;
+          showToast('Lỗi tải nhiệm vụ: ' + err.message, 'error');
         }
       }
 
+      // Checkbox giả lập reCAPTCHA
+      const recaptchaBox = document.getElementById('recaptchaBox');
+      const recaptchaCheck = document.getElementById('recaptchaCheck');
+      recaptchaBox.addEventListener('click', () => {
+        recaptchaBox.classList.toggle('checked');
+        recaptchaCheck.textContent = recaptchaBox.classList.contains('checked') ? '✓' : '';
+      });
+
       document.getElementById('taskVerifyBtn').onclick = async () => {
+        if (!recaptchaBox.classList.contains('checked')) {
+          return showToast('Vui lòng tích "Tôi không phải là người máy"', 'error');
+        }
+
         const input = document.getElementById('taskCodeInput');
         const code = input.value.trim().toUpperCase();
         if (!code) return showToast('Nhập mã 5M', 'error');
@@ -592,13 +821,14 @@
         try {
           const res = await rpc('verify_task', { p_task_id: currentTaskId, p_code: code });
           if (res && res.out_success) {
-            // Ẩn bước 1, hiện thành công + đếm ngược 5s
+            clearInterval(sessionTimer);
             document.getElementById('taskStep1').style.display = 'none';
             document.getElementById('taskStep2').style.display = 'block';
 
             let remaining = 5;
             const numEl = document.getElementById('taskCountdownNum');
             const fillEl = document.getElementById('taskCountdownFill');
+            numEl.textContent = remaining;
 
             const t = setInterval(() => {
               remaining--;
@@ -608,17 +838,16 @@
                 clearInterval(t);
                 document.getElementById('taskStep2').style.display = 'none';
                 document.getElementById('taskStep3').style.display = 'block';
-                const finalLink = document.getElementById('taskFinalLink');
-                finalLink.href = res.out_target_url;
+                document.getElementById('taskFinalLink').href = res.out_target_url;
               }
             }, 1000);
           } else {
             showToast(res?.out_message || 'Mã 5M không đúng', 'error');
-            btn.disabled = false; btn.textContent = 'Xác nhận mã 5M';
+            btn.disabled = false; btn.textContent = 'Click vào đây để tiếp tục';
           }
         } catch (err) {
           showToast('Lỗi: ' + err.message, 'error');
-          btn.disabled = false; btn.textContent = 'Xác nhận mã 5M';
+          btn.disabled = false; btn.textContent = 'Click vào đây để tiếp tục';
         }
       };
 
@@ -662,7 +891,7 @@
         }
       };
 
-      // ==================== SỰ KIỆN CHÍNH ====================
+      // ==================== SỰ KIỆN ====================
       document.getElementById('shortenBtn').onclick = handleShorten;
       document.getElementById('urlInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); handleShorten(); }
@@ -677,14 +906,8 @@
         const code = params.get('c');
         const task = params.get('task');
 
-        if (code) {
-          await handleShortLinkView(code);
-          return;
-        }
-        if (task) {
-          await handleTaskView(task);
-          return;
-        }
+        if (code) { await handleShortLinkView(code); return; }
+        if (task) { await handleTaskView(task); return; }
 
         await loadLinks();
         document.getElementById('urlInput').focus();
